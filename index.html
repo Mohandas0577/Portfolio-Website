@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohandas M — Front-End Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --blue-deep:#0A3D62;
+    --blue-panel:#0E4A79;
+    --grid-minor:rgba(234,244,255,0.055);
+    --grid-major:rgba(234,244,255,0.11);
+    --paper:#EAF4FF;
+    --muted:#9FBFDD;
+    --orange:#FF7A45;
+    --line:rgba(234,244,255,0.22);
+  }
+
+  *, *::before, *::after{ box-sizing:border-box; }
+  html, body{ margin:0; padding:0; max-width:100%; overflow-x:hidden; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background-color:var(--blue-deep);
+    background-image:
+      linear-gradient(var(--grid-minor) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
+    background-size:16px 16px, 16px 16px, 80px 80px, 80px 80px;
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; height:auto; }
+  ul{ list-style:none; }
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  ::selection{ background:var(--orange); color:var(--blue-deep); }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--orange);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  .wrap{
+    width:100%;
+    max-width:920px;
+    margin:0 auto;
+    padding-left:clamp(16px, 5vw, 40px);
+    padding-right:clamp(16px, 5vw, 40px);
+  }
+
+  /* ---------- corner-bracket "frame" signature ---------- */
+
+  .frame{ position:relative; }
+  .frame::before, .frame::after{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    border-color:var(--orange);
+    border-style:solid;
+    border-width:0;
+    pointer-events:none;
+  }
+  .frame::before{ top:-1px; left:-1px; border-top-width:2px; border-left-width:2px; }
+  .frame::after{ bottom:-1px; right:-1px; border-bottom-width:2px; border-right-width:2px; }
+
+  /* ---------- NAV ---------- */
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(10,61,98,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+
+  nav.wrap{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+
+  .nav-mark{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(0.9rem, 3vw, 1.05rem);
+    letter-spacing:0.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    white-space:nowrap;
+  }
+
+  .nav-mark .dot{
+    width:8px; height:8px;
+    background:var(--orange);
+    flex-shrink:0;
+  }
+
+  .nav-links{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:clamp(10px, 2.4vw, 22px);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:var(--muted);
+    row-gap:6px;
+  }
+
+  .nav-links a{ transition:color 0.15s ease; white-space:nowrap; }
+  .nav-links a:hover{ color:var(--paper); }
+
+  .nav-cta{
+    border:1px solid var(--paper);
+    padding:7px 14px;
+    color:var(--paper);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    white-space:nowrap;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .nav-cta:hover{ background:var(--orange); border-color:var(--orange); color:var(--blue-deep); }
+
+  /* ---------- HERO ---------- */
+
+  .hero{
+    padding-top:clamp(48px, 9vw, 96px);
+    padding-bottom:clamp(40px, 8vw, 80px);
+    border-bottom:1px solid var(--line);
+  }
+
+  .fig-label{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    color:var(--orange);
+    margin-bottom:20px;
+  }
+
+  .name-box{
+    display:inline-block;
+    padding:clamp(10px, 2.5vw, 22px) clamp(14px, 3vw, 30px);
+    margin-bottom:22px;
+    max-width:100%;
+  }
+
+  h1.name{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(2rem, 9vw, 4.4rem);
+    letter-spacing:-0.02em;
+    line-height:1.02;
+    word-break:break-word;
+  }
+
+  .dim-line{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:clamp(0.68rem, 2vw, 0.85rem);
+    color:var(--muted);
+    margin-bottom:30px;
+    flex-wrap:wrap;
+  }
+
+  .dim-line .seg{
+    flex:1 1 30px;
+    min-width:20px;
+    height:1px;
+    background:var(--line);
+    position:relative;
+  }
+  .dim-line .seg::before, .dim-line .seg::after{
+    content:"";
+    position:absolute;
+    top:-4px;
+    width:1px; height:9px;
+    background:var(--line);
+  }
+  .dim-line .seg::before{ left:0; }
+  .dim-line .seg::after{ right:0; }
+
+  .hero-pitch{
+    max-width:60ch;
+    font-size:clamp(0.95rem, 2.4vw, 1.08rem);
+    color:#CFE3F5;
+    margin-bottom:32px;
+  }
+
+  .hero-pitch strong{ color:var(--paper); }
+  .hero-pitch mark{
+    background:transparent;
+    color:var(--orange);
+    border-bottom:1.5px solid var(--orange);
+  }
+
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-bottom:30px;
+  }
+
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    padding:13px 22px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    white-space:nowrap;
+  }
+
+  .btn-primary{ background:var(--orange); color:var(--blue-deep); font-weight:700; }
+  .btn-primary:hover{ transform:translateY(-2px); }
+
+  .btn-ghost{ border:1px solid var(--paper); color:var(--paper); }
+  .btn-ghost:hover{ background:var(--paper); color:var(--blue-deep); transform:translateY(-2px); }
+
+  .footnote{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--muted);
+  }
+
+  .footnote::before{ content:"↳ "; color:var(--orange); }
+
+  /* ---------- SECTION SHELL ---------- */
+
+  section{
+    padding-top:clamp(48px, 8vw, 76px);
+    padding-bottom:clamp(48px, 8vw, 76px);
+    border-bottom:1px solid var(--line);
+  }
+
+  .section-head{ margin-bottom:clamp(28px, 5vw, 44px); }
+
+  h2.section-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(1.4rem, 4vw, 2rem);
+    letter-spacing:-0.01em;
+    margin-top:8px;
+  }
+
+  /* ---------- PROFILE ---------- */
+
+  .about-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:clamp(24px, 5vw, 48px);
+    align-items:start;
+  }
+
+  .about-text p{ font-size:0.98rem; color:#CFE3F5; margin-bottom:16px; max-width:56ch; }
+  .about-text strong{ color:var(--paper); }
+
+  .spec-panel{
+    padding:clamp(18px, 3vw, 26px);
+    background:var(--blue-panel);
+  }
+
+  .spec-row{
+    display:grid;
+    grid-template-columns:minmax(90px, 40%) 1fr;
+    gap:10px;
+    font-size:0.85rem;
+    padding:10px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .spec-row:last-child{ border-bottom:none; }
+
+  .spec-row dt{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    color:var(--muted);
+  }
+
+  .spec-row dd{ overflow-wrap:anywhere; }
+
+  /* ---------- SKILLS ---------- */
+
+  .chip-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  .chip{
+    padding:10px 16px;
+    background:var(--blue-panel);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.8rem;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .chip .lvl{ color:var(--orange); font-size:0.68rem; }
+
+  /* ---------- PROJECTS ---------- */
+
+  .project{
+    background:var(--blue-panel);
+    padding:clamp(18px, 3vw, 30px);
+    margin-bottom:clamp(24px, 4vw, 36px);
+  }
+  .project:last-child{ margin-bottom:0; }
+
+  .project-top{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+
+  h3.project-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(1.15rem, 3vw, 1.5rem);
+    margin-bottom:16px;
+    letter-spacing:-0.01em;
+  }
+
+  .project-shot{
+    border:1px solid var(--line);
+    margin-bottom:18px;
+    background:#08243a;
+    overflow:hidden;
+  }
+
+  .project-shot img{ width:100%; }
+
+  .project p.desc{
+    font-size:0.92rem;
+    color:#CFE3F5;
+    margin-bottom:18px;
+    max-width:64ch;
+  }
+
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:22px;
+  }
+
+  .tag-row span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:5px 10px;
+  }
+
+  .launch-link{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    font-weight:500;
+    color:var(--blue-deep);
+    background:var(--orange);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 20px;
+    transition:opacity 0.15s ease, transform 0.15s ease;
+  }
+  .launch-link:hover{ transform:translateY(-2px); }
+
+  /* ---------- CERTIFICATES ---------- */
+
+  .plate-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:clamp(16px, 3vw, 24px);
+  }
+
+  .plate{
+    position:relative;
+    background:var(--blue-panel);
+    padding:clamp(20px, 3vw, 28px);
+  }
+
+  .plate .rivet{
+    position:absolute;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--muted);
+    opacity:0.7;
+  }
+  .plate .rivet.tl{ top:10px; left:10px; }
+  .plate .rivet.tr{ top:10px; right:10px; }
+  .plate .rivet.bl{ bottom:10px; left:10px; }
+  .plate .rivet.br{ bottom:10px; right:10px; }
+
+  .plate-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.66rem;
+    letter-spacing:0.1em;
+    color:var(--orange);
+    margin-bottom:12px;
+  }
+
+  h3.plate-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    margin-bottom:8px;
+  }
+
+  .plate-issuer{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    color:var(--muted);
+  }
+
+  /* ---------- TITLE BLOCK (contact) ---------- */
+
+  .title-block{
+    background:var(--blue-panel);
+  }
+
+  .tb-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  .tb-cell{
+    padding:16px 18px;
+    border-top:1px solid var(--line);
+    border-left:1px solid var(--line);
+  }
+
+  .tb-grid .tb-cell:nth-child(-n+3){ border-top:none; }
+  @media (max-width:640px){
+    .tb-grid .tb-cell{ border-top:1px solid var(--line); }
+    .tb-grid .tb-cell:first-child{ border-top:none; }
+  }
+
+  .tb-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.64rem;
+    letter-spacing:0.1em;
+    color:var(--orange);
+    margin-bottom:6px;
+  }
+
+  .tb-value{
+    font-size:0.9rem;
+    overflow-wrap:anywhere;
+  }
+
+  .tb-value a:hover{ color:var(--orange); }
+
+  .resume-cta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:26px;
+  }
+
+  /* ---------- FOOTER ---------- */
+
+  footer{ padding:26px 0 40px; }
+
+  .footer-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    color:var(--muted);
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="nav-mark"><span class="dot"></span>MOHANDAS&nbsp;M</div>
+    <ul class="nav-links">
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#certs">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="assets/Mohandas-Resume.pdf" download>Resume ↓</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="fig-label mono">FIG. 00 — INTRODUCTION</div>
+    <div class="name-box frame">
+      <h1 class="name">MOHANDAS M</h1>
+    </div>
+    <div class="dim-line">
+      <span>FRONT-END WEB DEVELOPER</span>
+      <span class="seg"></span>
+      <span>COIMBATORE, TAMIL NADU</span>
+      <span class="seg"></span>
+      <span>OPEN TO WORK</span>
+    </div>
+    <p class="hero-pitch">
+      A <strong>B.Com (Computer Applications)</strong> graduate who found his real interest in the browser. I build clean, responsive interfaces with <mark>HTML, CSS &amp; JavaScript</mark>, and I'm currently levelling up with React and AI/ML fundamentals.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#work">View my work</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+    <div class="footnote mono">Drawn with HTML &amp; CSS only — zero JavaScript</div>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="fig-label mono">FIG. 01 — PROFILE</div>
+      <h2 class="section-title">Background &amp; direction</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>B.Com (Computer Applications)</strong> graduate, but web development is where my actual interest lives. Somewhere between accounting classes, I picked up HTML and CSS on my own — and it stuck.</p>
+        <p>Since then I've taught myself <strong>JavaScript, the basics of React</strong>, and I'm exploring foundational <strong>AI/ML concepts</strong> alongside business tools like TallyPrime. I'm adaptable, curious, and looking for an entry-level front-end role where I can keep learning on the job.</p>
+      </div>
+      <dl class="spec-panel frame">
+        <div class="spec-row"><dt>EDUCATION</dt><dd>B.Com (Computer Applications)</dd></div>
+        <div class="spec-row"><dt>COLLEGE</dt><dd>Puratchi Thalaivi Amma Govt. Arts &amp; Science College</dd></div>
+        <div class="spec-row"><dt>LANGUAGES</dt><dd>English, Tamil</dd></div>
+        <div class="spec-row"><dt>LOOKING FOR</dt><dd>Entry-level Front-End role</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="fig-label mono">FIG. 02 — COMPONENTS</div>
+      <h2 class="section-title">Tools I build with</h2>
+    </div>
+    <div class="chip-grid">
+      <div class="chip">HTML5 <span class="lvl">FLUENT</span></div>
+      <div class="chip">CSS3 <span class="lvl">FLUENT</span></div>
+      <div class="chip">JavaScript (ES6, DOM) <span class="lvl">PROFICIENT</span></div>
+      <div class="chip">React (Basics) <span class="lvl">LEARNING</span></div>
+      <div class="chip">AI/ML Basics <span class="lvl">LEARNING</span></div>
+      <div class="chip">TallyPrime <span class="lvl">FAMILIAR</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="fig-label mono">FIG. 03 — BUILDS</div>
+      <h2 class="section-title">Things I've built</h2>
+    </div>
+
+    <div class="project frame">
+      <div class="project-top">
+        <span>SHEET 01 / 02</span>
+        <span>E-COMMERCE</span>
+      </div>
+      <h3 class="project-title">Trend &amp; Co — Online Store Front-End</h3>
+      <div class="project-shot">
+        <img src="assets/project-trendco.png" alt="Trend & Co e-commerce website homepage showing product collection grid">
+      </div>
+      <p class="desc">An interactive online store interface with a clean product listing layout and responsive grids. Built with a working cart, live search bar and wishlist so the browsing experience feels real, not just static mockups.</p>
+      <div class="tag-row"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+      <a class="launch-link" href="https://mohandas0577.github.io/E-commerce-Website/" target="_blank" rel="noopener">↗ LAUNCH SITE</a>
+    </div>
+
+    <div class="project frame">
+      <div class="project-top">
+        <span>SHEET 02 / 02</span>
+        <span>MOVIE SEARCH APP</span>
+      </div>
+      <h3 class="project-title">PopcornTime — Movie Finder</h3>
+      <div class="project-shot">
+        <img src="assets/project-popcorntime.png" alt="PopcornTime movie search website showing a grid of movie posters">
+      </div>
+      <p class="desc">A dynamic web app for searching and exploring movies — browse posters, dig into plot overviews, and jump straight to trailers, all wrapped in an interactive dark-themed layout.</p>
+      <div class="tag-row"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+      <a class="launch-link" href="https://mohandas0577.github.io/Movie-Searching-Website/" target="_blank" rel="noopener">↗ LAUNCH SITE</a>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="fig-label mono">FIG. 04 — CERTIFIED</div>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+    <div class="plate-grid">
+      <div class="plate">
+        <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+        <div class="plate-tag mono">CERTIFICATE OF RECOGNITION</div>
+        <h3 class="plate-title">Web Developer</h3>
+        <div class="plate-issuer">Issued by Courser — courser.in</div>
+      </div>
+      <div class="plate">
+        <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+        <div class="plate-tag mono">CERTIFICATE OF RECOGNITION</div>
+        <h3 class="plate-title">AI / ML Course</h3>
+        <div class="plate-issuer">Issued by Courser — courser.in</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="fig-label mono">FIG. 05 — TITLE BLOCK</div>
+      <h2 class="section-title">Let's build something together</h2>
+    </div>
+
+    <div class="title-block frame">
+      <div class="tb-grid">
+        <div class="tb-cell">
+          <div class="tb-label mono">NAME</div>
+          <div class="tb-value">Mohandas M</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label mono">ROLE</div>
+          <div class="tb-value">Front-End Web Developer</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label mono">STATUS</div>
+          <div class="tb-value">Open to work</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label mono">EMAIL</div>
+          <div class="tb-value"><a href="mailto:m.mohandas0577@gmail.com">m.mohandas0577@gmail.com</a></div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label mono">PHONE</div>
+          <div class="tb-value"><a href="tel:+919626215901">+91 96262 15901</a></div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label mono">LOCATION</div>
+          <div class="tb-value">Coimbatore, Tamil Nadu, IN</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label mono">LINKEDIN</div>
+          <div class="tb-value"><a href="https://www.linkedin.com/in/mohandas-m-714098315" target="_blank" rel="noopener">/mohandas-m</a></div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label mono">GITHUB</div>
+          <div class="tb-value"><a href="https://github.com/Mohandas0577" target="_blank" rel="noopener">/Mohandas0577</a></div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label mono">SHEET</div>
+          <div class="tb-value">01 OF 01</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resume-cta">
+      <a class="btn btn-primary" href="assets/Mohandas-Resume.pdf" download>Download Resume ↓</a>
+      <a class="btn btn-ghost" href="mailto:m.mohandas0577@gmail.com">Email Me →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Mohandas M — built with HTML &amp; CSS, no frameworks.</span>
+    <span>Drawing not to scale.</span>
+  </div>
+</footer>
+
+</body>
+</html>
